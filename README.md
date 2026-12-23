@@ -1,4 +1,4 @@
-# 3d-pathfinding
+# 3d-pathfinding · V2
 
 多层八向 A* 三维寻路可视化系统
 
@@ -9,23 +9,29 @@
 ## 快速开始
 
 ~~~sh
-git clone https://github.com/ziran1234/3d-pathfinding.git
+git clone --branch upgrade-v2 https://github.com/ziran1234/3d-pathfinding.git
 cd 3d-pathfinding
 ~~~
 
 ## 运行
 
-使用包含 Tkinter 的 Python 3.11。在 PyCharm 中运行 main.py，或在项目目录执行以下命令。无需第三方依赖。
+使用 Python 3.11 和 PySide6。以下命令适用于 Windows PowerShell。在 PyCharm 中选择项目的 .venv/Scripts/python.exe 作为解释器，即可运行 main.py。
 
 ~~~sh
-python main.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
 ~~~
 
 按 R 运行示例，空格暂停或继续，F 复位视角。右键拖动旋转，滚轮缩放，中键或 Shift + 左键平移。
 
+## V2 视图
+
+Qt 使用正交投影绘制分层网格和立体障碍物。滚轮以指针为中心缩放。调节层间距展开或压缩图层，调高其他层透明度可突出编辑层。“仅显示编辑层”只改变视图，搜索仍在所有活动层进行。蓝色圆点表示跨层位置。
+
 ## 编辑地图
 
-用 + 和 − 调整层数（2 到 5 层），选中 L1 至 L5 中的目标层后，用左键放置或擦除障碍。紫色障碍只影响当前层，红墙影响所有层。起点位于 L1，任一层的目标坐标均可结束搜索。
+用“图层总数”调整层数（2 到 5 层），选中 L1 至 L5 中的目标层后，用左键放置或擦除障碍。紫色障碍只影响当前层，红墙影响所有层。起点位于 L1，任一层的目标坐标均可结束搜索。
 
 ## 算法
 
@@ -36,5 +42,5 @@ python main.py
 ## 测试
 
 ~~~sh
-python -m unittest -v
+.\.venv\Scripts\python.exe -m unittest -v
 ~~~
